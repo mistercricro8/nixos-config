@@ -7,17 +7,6 @@
     { pkgs, lib, ... }:
     let
       llmPkgs = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
-      omp = llmPkgs.omp;
-      # TODO: remove whenever the flake adds fish completions or
-      # the package gets to nixpkgs
-      ompWithCompletions = pkgs.symlinkJoin {
-        name = "omp-with-fish-completions-${omp.version}";
-        paths = [ omp ];
-        postBuild = ''
-          mkdir -p $out/share/fish/vendor_completions.d
-          HOME=$TMPDIR ${lib.getExe omp} completions fish > $out/share/fish/vendor_completions.d/omp.fish
-        '';
-      };
       # TODO: remove whenever llm-agents.nix stops patchelf-ing agent-browser-linux-x64
       # (patchelf changes its sha256, breaking orcad-template/orcad-template.json validation)
       orcaFixed = llmPkgs.orca.overrideAttrs (
@@ -36,9 +25,9 @@
         lib.flatten [
           (with llmPkgs; [
             antigravity-cli
+            omp
           ])
           [
-            ompWithCompletions
             orcaFixed
           ]
         ]

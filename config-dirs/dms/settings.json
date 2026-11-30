@@ -1,7 +1,6 @@
 {
   "acLockTimeout": 300,
   "acMonitorTimeout": 300,
-  "animationDuration": 0,
   "avatarRing": "primary",
   "barConfigs": [
     {
@@ -94,7 +93,16 @@
         },
         {
           "enabled": true,
-          "id": "memUsage"
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
         },
         {
           "enabled": true,
@@ -202,11 +210,29 @@
         },
         {
           "enabled": true,
-          "id": "cpuUsage"
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
         },
         {
           "enabled": true,
-          "id": "memUsage"
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
         },
         {
           "enabled": true,
@@ -260,7 +286,7 @@
   },
   "centeringMode": "geometric",
   "clockFormat": "12h",
-  "configVersion": 43,
+  "configVersion": 49,
   "containerSaturation": 100,
   "controlCenterWidgets": [
     {
@@ -421,30 +447,97 @@
     {
       "col": 0,
       "h": 1,
-      "id": "cpu",
+      "id": "sysmon",
       "row": 4,
-      "w": 3
+      "w": 3,
+      "instanceId": "cpu-4",
+      "config": {
+        "layout": "tiles",
+        "style": "icon",
+        "graphInterval": 300,
+        "metrics": [
+          {
+            "device": "cpu",
+            "vals": [
+              "usage",
+              "temp"
+            ],
+            "graph": true,
+            "on": true
+          }
+        ]
+      }
     },
     {
       "col": 3,
       "h": 1,
-      "id": "memory",
+      "id": "sysmon",
       "row": 4,
-      "w": 3
+      "w": 3,
+      "instanceId": "memory-5",
+      "config": {
+        "layout": "tiles",
+        "style": "icon",
+        "graphInterval": 300,
+        "metrics": [
+          {
+            "device": "memory",
+            "vals": [
+              "used"
+            ],
+            "graph": true,
+            "on": true
+          }
+        ]
+      }
     },
     {
       "col": 0,
       "h": 1,
-      "id": "network",
+      "id": "sysmon",
       "row": 5,
-      "w": 3
+      "w": 3,
+      "instanceId": "network-6",
+      "config": {
+        "layout": "tiles",
+        "style": "icon",
+        "graphInterval": 300,
+        "metrics": [
+          {
+            "device": "net",
+            "vals": [
+              "down",
+              "up"
+            ],
+            "graph": true,
+            "on": true
+          }
+        ]
+      }
     },
     {
       "col": 3,
       "h": 1,
-      "id": "disk",
+      "id": "sysmon",
       "row": 5,
-      "w": 3
+      "w": 3,
+      "instanceId": "disk-7",
+      "config": {
+        "layout": "tiles",
+        "style": "icon",
+        "graphInterval": 300,
+        "metrics": [
+          {
+            "device": "disk",
+            "vals": [
+              "space"
+            ],
+            "mount": "/",
+            "graph": true,
+            "on": true
+          }
+        ]
+      }
     },
     {
       "col": 0,
@@ -492,10 +585,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": true,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": true,
       "indicatorStyle": "circle",
@@ -609,7 +704,6 @@
     "plugin_customEmojiLauncher": "grid"
   },
   "springBounce": 1,
-  "syncComponentAnimationSpeeds": false,
   "terminalsAlwaysDark": true,
   "textRenderType": 1,
   "weatherEnabled": false,
@@ -822,5 +916,7 @@
   "hyprlandMotionBlurEnabled": false,
   "hyprlandMotionBlurSamples": 7,
   "hyprlandGroupbarBlur": false,
-  "hyprlandGroupbarTextPadding": 0
+  "hyprlandGroupbarTextPadding": 0,
+  "motionDuration": -1,
+  "controlCenterColumns": 8
 }
