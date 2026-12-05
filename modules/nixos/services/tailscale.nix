@@ -39,5 +39,12 @@
         ++ extraFlags;
         inherit extraSetFlags;
       };
+
+      impermanence.directories = [
+        {
+          directory = "/var/lib/tailscale";
+          mode = "0700";
+        }
+      ];
     };
 }

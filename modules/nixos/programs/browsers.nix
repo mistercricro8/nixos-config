@@ -23,5 +23,11 @@
           ExecStart = "${pkgs.pywalfox-native}/bin/pywalfox install";
         };
       };
+
+      impermanence.users.${user}.directories = [
+        ".mozilla"
+        ".config/mozilla"
+        ".config/chromium"
+      ];
     };
 }

@@ -51,5 +51,11 @@ in
           KUBECONFIG = "/home/${user}/.kube/config";
         };
       };
+
+      impermanence.users.${user}.directories = [
+        ".local/share/fish"
+        ".local/share/zoxide"
+        ".local/share/direnv"
+      ];
     };
 }

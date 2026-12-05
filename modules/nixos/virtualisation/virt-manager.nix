@@ -7,5 +7,6 @@
       users.groups.libvirtd.members = [ "cricro" ];
       virtualisation.libvirtd.enable = true;
       virtualisation.spiceUSBRedirection.enable = true;
+      impermanence.directories = [ "/var/lib/libvirt" ];
     };
 }

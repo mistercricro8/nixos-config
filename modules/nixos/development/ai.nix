@@ -43,5 +43,12 @@
         "agents"
         "orca-dms"
       ];
+
+      impermanence.users.${user}.directories = [
+        ".gemini"
+        ".omp"
+        ".config/orca"
+        ".orca"
+      ];
     };
 }

@@ -15,5 +15,7 @@
         pulse.enable = true;
         wireplumber.enable = true;
       };
+
+      impermanence.directories = [ "/var/lib/cups" ];
     };
 }

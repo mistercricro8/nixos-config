@@ -13,5 +13,7 @@
           ];
         })
       ];
+
+      impermanence.users.${user}.directories = [ ".config/obs-studio" ];
     };
 }

@@ -116,5 +116,17 @@
           source = config.hjem.users.${user}.environment.loadEnv;
         };
       };
+
+      impermanence.users.${user}.directories = [
+        ".config/dms"
+        ".local/state/dms"
+        ".cache/dms"
+        ".config/gtk-3.0"
+        ".config/gtk-4.0"
+        ".config/qt6ct"
+        ".local/share/themes"
+        ".local/share/color-schemes"
+        ".local/share/icons"
+      ];
     };
 }

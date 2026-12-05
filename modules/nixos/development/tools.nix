@@ -20,5 +20,7 @@
         PLAYWRIGHT_BROWSERS_PATH = "${pkgs.playwright-driver.browsers}";
         PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS = "true";
       };
+
+      impermanence.users.${user}.directories = [ ".cache/ms-playwright" ];
     };
 }

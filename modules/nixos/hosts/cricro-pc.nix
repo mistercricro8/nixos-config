@@ -20,6 +20,7 @@
       imports =
         (with inputs.self.modules; [
           nixos."system/desktop"
+          nixos."system/impermanence"
           nixos."users/cricro/default"
           nixos."users/cricro/desktop"
           nixos."boot/full"
@@ -32,76 +33,6 @@
           nixos."virtualisation/virt-manager"
         ])
         ++ (with inputs.self.factories; [
-          (nixos."system/impermanence" {
-            device = "/dev/disk/by-partlabel/disk-main-root";
-            user = "cricro";
-            directories = [
-              "/var/lib/tailscale"
-              "/etc/NetworkManager/system-connections"
-              "/var/lib/NetworkManager"
-              "/var/lib/flatpak"
-              "/var/lib/docker"
-              "/var/lib/libvirt"
-              "/var/lib/cups"
-            ];
-            userDirectories = [
-              ".var/app"
-              "nixos-config"
-              ".gnupg"
-              ".local/share/keyrings"
-              ".local/share/pki"
-              ".pki"
-              ".config/discord"
-              ".mozilla"
-              ".config/mozilla"
-              ".config/chromium"
-              ".config/BraveSoftware"
-              ".config/pulse"
-              ".local/state/wireplumber"
-              ".local/share/atuin"
-              ".local/share/fish"
-              ".local/share/zoxide"
-              ".gemini"
-              ".omp"
-              ".config/context7"
-              ".config/gh"
-              ".config/glab-cli"
-              ".local/share/direnv"
-              ".config/orca"
-              ".orca"
-              ".config/obs-studio"
-              ".config/dconf"
-              ".config/dms"
-              ".local/state/dms"
-              ".cache/dms"
-              ".config/gtk-3.0"
-              ".config/gtk-4.0"
-              ".config/qt6ct"
-              ".local/share/themes"
-              ".local/share/color-schemes"
-              ".local/share/icons"
-              ".config/Code"
-              ".vscode/extensions"
-              ".vscode-server"
-              ".android"
-              ".config/Google"
-              ".local/share/Google"
-              ".cache/uv"
-              ".local/share/uv"
-              ".cargo"
-              ".rustup"
-              ".gradle"
-              ".local/share/zed"
-              ".cache/zed"
-              ".config/github-copilot"
-              ".cache/pnpm"
-              ".local/share/pnpm"
-              ".cache/bun"
-              ".cache/.bun"
-              ".cache/huggingface"
-              ".cache/ms-playwright"
-            ];
-          })
           (nixos."secrets/ssh-keys" {
             keys = [
               "id_ed25519"
@@ -132,6 +63,23 @@
       # ============== Time
       time.timeZone = "America/Lima";
       time.hardwareClockInLocalTime = true;
+
+      # ============== Impermanence
+      impermanence = {
+        device = "/dev/disk/by-partlabel/disk-main-root";
+        users.cricro.directories = [
+          ".var/app"
+          ".config/BraveSoftware"
+          ".config/context7"
+          ".config/github-copilot"
+          ".vscode-server"
+          ".cargo"
+          ".rustup"
+          ".cache/bun"
+          ".cache/.bun"
+          ".cache/huggingface"
+        ];
+      };
 
       # ============== Extra
       networking.hostName = "cricro-pc";

@@ -17,9 +17,22 @@
           generic.constants
           generic.system-constants
           generic.dotfiles-options
+          generic.impermanence-options
           generic.user-options
         ]
       );
+
+      impermanence.directories = [
+        {
+          directory = "/etc/NetworkManager/system-connections";
+          mode = "0700";
+        }
+        "/var/lib/NetworkManager"
+        {
+          directory = "/var/lib/docker";
+          mode = "0710";
+        }
+      ];
 
       nixpkgs.config.allowUnfree = true;
 
@@ -74,14 +87,7 @@
       };
 
       programs.fish.enable = true;
-      users.defaultUserShell = pkgs.bashInteractive;
-      programs.bash.interactiveShellInit = ''
-        if [[ $(${pkgs.procps}/bin/ps --no-header --pid=$PPID --format=comm) != "fish" && -z ''${BASH_EXECUTION_STRING} ]]
-        then
-          shopt -q login_shell && LOGIN_OPTION='--login' || LOGIN_OPTION=""
-          exec ${pkgs.fish}/bin/fish $LOGIN_OPTION
-        fi
-      '';
+      users.defaultUserShell = pkgs.fish;
 
       programs.nix-ld.enable = true;
 

@@ -53,5 +53,7 @@
           definitions = config.dotfiles.definitions;
         }
       ) (lib.genAttrs allPrefixes (_: null));
+
+      impermanence.users.${user}.directories = [ "nixos-config" ];
     };
 }

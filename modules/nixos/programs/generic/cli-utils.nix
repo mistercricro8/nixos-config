@@ -91,5 +91,19 @@
           ${pkgs.atuin}/bin/atuin init fish | source
         '';
       };
+
+      impermanence.users.${user}.directories = [
+        {
+          directory = ".gnupg";
+          mode = "0700";
+        }
+        ".local/share/atuin"
+        ".config/gh"
+        ".config/glab-cli"
+        ".cache/uv"
+        ".local/share/uv"
+        ".cache/pnpm"
+        ".local/share/pnpm"
+      ];
     };
 }

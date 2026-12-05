@@ -41,5 +41,21 @@
         "imv"
         "easyeffects"
       ];
+
+      impermanence.users.${user} = {
+        directories = [
+          ".config/discord"
+          ".local/share/krita"
+          ".cache/krita"
+        ];
+        symlinkFiles = [
+          {
+            file = ".config/kritarc";
+            mode = "0600";
+          }
+          ".config/kritadisplayrc"
+          ".config/kritashortcutsrc"
+        ];
+      };
     };
 }

@@ -11,5 +11,12 @@
       );
 
       nixpkgs.config.android_sdk.accept_license = true;
+
+      impermanence.users.${user}.directories = [
+        ".android"
+        ".gradle"
+        ".config/Google"
+        ".local/share/Google"
+      ];
     };
 }
