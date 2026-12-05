@@ -703,7 +703,7 @@
   "spotlightSectionViewModes": {
     "plugin_customEmojiLauncher": "grid"
   },
-  "springBounce": 1,
+  "springBounce": 0,
   "terminalsAlwaysDark": true,
   "textRenderType": 1,
   "weatherEnabled": false,
@@ -917,6 +917,8 @@
   "hyprlandMotionBlurSamples": 7,
   "hyprlandGroupbarBlur": false,
   "hyprlandGroupbarTextPadding": 0,
-  "motionDuration": -1,
-  "controlCenterColumns": 8
+  "motionDuration": 0,
+  "controlCenterColumns": 8,
+  "motionEffect": 1,
+  "reduceMotion": false
 }

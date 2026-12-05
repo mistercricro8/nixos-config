@@ -35,6 +35,8 @@
 
       nixpkgs.config.android_sdk.accept_license = true;
 
+      networking.firewall.allowedTCPPorts = [ 6768 ];
+
       dotfiles.profiles = [
         "gemini"
         "omp"

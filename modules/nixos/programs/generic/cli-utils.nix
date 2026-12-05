@@ -17,6 +17,7 @@
           nix-output-monitor
           eza
           dust
+          ncdu
           jq
           poppler
           ripgrep
