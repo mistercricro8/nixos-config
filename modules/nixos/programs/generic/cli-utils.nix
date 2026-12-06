@@ -40,6 +40,7 @@
           yazi
           bat
           micro
+          libsecret
           gh
           glab
           git

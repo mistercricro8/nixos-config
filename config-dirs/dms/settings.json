@@ -920,5 +920,6 @@
   "motionDuration": 0,
   "controlCenterColumns": 8,
   "motionEffect": 1,
-  "reduceMotion": false
+  "reduceMotion": false,
+  "lockAtStartup": true
 }
