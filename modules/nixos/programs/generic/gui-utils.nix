@@ -23,6 +23,7 @@
           filezilla
           blender
           easyeffects
+          prismlauncher
           scrcpy
           baobab
           kitty

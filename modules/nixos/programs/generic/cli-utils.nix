@@ -45,8 +45,7 @@
           glab
           git
           delta
-          winePackages.stable
-          wineWow64Packages.stable
+          wineWow64Packages.unstableFull
           winetricks
           zellij
           uv
