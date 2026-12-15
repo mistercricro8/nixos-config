@@ -58,9 +58,6 @@
     ssh = {
       path = ".ssh";
     };
-    octave = {
-      path = "";
-    };
     face = {
       path = "";
     };

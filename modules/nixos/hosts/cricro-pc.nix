@@ -75,6 +75,7 @@
           ".vscode-server"
           ".cargo"
           ".rustup"
+          ".bun"
           ".cache/bun"
           ".cache/.bun"
           ".cache/huggingface"

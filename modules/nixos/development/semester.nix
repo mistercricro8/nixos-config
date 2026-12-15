@@ -7,7 +7,7 @@
     { pkgs, ... }:
     {
       users.users.${user}.packages = inputs.self.lib.util.filterInvalidPackages pkgs (
-        with pkgs; [ octaveFull android-studio ]
+        with pkgs; [ android-studio ]
       );
 
       nixpkgs.config.android_sdk.accept_license = true;

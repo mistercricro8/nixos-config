@@ -32,7 +32,6 @@
           playerctl
           gnupg
           nixd
-          jujutsu
           fzf
           fuzzel
           starship
@@ -92,6 +91,14 @@
         '';
       };
 
+      hjem.users.${user}.files = {
+        ".java/current" = {
+          source = "${pkgs.jdk}";
+          type = "symlink";
+          clobber = true;
+        };
+      };
+
       impermanence.users.${user}.directories = [
         {
           directory = ".gnupg";
@@ -104,6 +111,11 @@
         ".local/share/uv"
         ".cache/pnpm"
         ".local/share/pnpm"
+        ".wine"
+        ".local/share/wineprefixes"
+        ".cache/winetricks"
+        ".config/zellij"
+        ".cache/zellij"
       ];
     };
 }

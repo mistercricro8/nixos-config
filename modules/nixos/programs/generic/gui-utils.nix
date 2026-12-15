@@ -24,6 +24,7 @@
           blender
           easyeffects
           prismlauncher
+          jdk
           scrcpy
           baobab
           kitty
@@ -48,6 +49,19 @@
           ".config/discord"
           ".local/share/krita"
           ".cache/krita"
+          ".local/share/PrismLauncher"
+          ".local/share/dolphin"
+          ".config/heroic"
+          "Games/Heroic"
+          ".local/share/kdenlive"
+          ".cache/kdenlive"
+          ".config/blender"
+          ".config/libreoffice"
+          ".config/filezilla"
+          ".local/share/localsend_app"
+          ".local/share/lorien"
+          ".config/lorien"
+          ".config/rnote"
         ];
         symlinkFiles = [
           {
@@ -56,6 +70,10 @@
           }
           ".config/kritadisplayrc"
           ".config/kritashortcutsrc"
+          ".config/dolphinrc"
+          ".local/state/dolphinstaterc"
+          ".config/kdenliverc"
+          ".config/pavucontrol.ini"
         ];
       };
     };

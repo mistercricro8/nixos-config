@@ -120,6 +120,7 @@
       impermanence.users.${user}.directories = [
         ".config/dms"
         ".local/state/dms"
+        ".local/state/DankMaterialShell"
         ".cache/dms"
         ".config/gtk-3.0"
         ".config/gtk-4.0"

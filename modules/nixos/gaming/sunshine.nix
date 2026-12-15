@@ -12,5 +12,7 @@
 
       hardware.uinput.enable = true;
       users.users.cricro.extraGroups = [ "uinput" ];
+
+      impermanence.users.cricro.directories = [ ".config/sunshine" ];
     };
 }

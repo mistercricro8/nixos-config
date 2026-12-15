@@ -13,5 +13,10 @@
           ];
         })
       ];
+
+      impermanence.users.${user}.directories = [
+        ".config/mpv"
+        ".local/state/mpv"
+      ];
     };
 }

@@ -15,5 +15,10 @@
           sioyek
         ]
       );
+
+      impermanence.users.${user}.directories = [
+        ".local/share/sioyek"
+        ".config/Moonlight Game Streaming Project"
+      ];
     };
 }
