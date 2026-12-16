@@ -286,7 +286,7 @@
   },
   "centeringMode": "geometric",
   "clockFormat": "12h",
-  "configVersion": 49,
+  "configVersion": 51,
   "containerSaturation": 100,
   "controlCenterWidgets": [
     {

@@ -20,7 +20,7 @@
             keys = [ "id_ed25519" ];
           })
           (nixos."system/settings/networking" {
-            netInterfaces = [ "enp5s0" ];
+            netInterfaces = [ "enp7s0" ];
             wakeonlan = true;
             nftables = true;
           })
@@ -35,7 +35,6 @@
 
       # ============== Networking
       networking.hostName = "cricro-l2";
-      networking.interfaces.enp5s0.wakeOnLan.enable = true;
       networking.firewall.trustedInterfaces = [
         "tailscale0"
       ];
@@ -50,13 +49,6 @@
 
       environment.systemPackages = with pkgs; [
         wakeonlan
-      ];
-
-      swapDevices = [
-        {
-          device = "/swapfile";
-          size = 8 * 1024;
-        }
       ];
 
       # ============== System
