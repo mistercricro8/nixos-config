@@ -120,3 +120,33 @@ end
 
 hl.bind(mainMod .. " + mouse:272", function() hl.dispatch(hl.dsp.window.drag()) end, { mouse = true })
 hl.bind(mainMod .. " + mouse:273", function() hl.dispatch(hl.dsp.window.resize()) end, { mouse = true })
+
+local function toggle_tablet_monitor()
+  local monitors = hl.get_monitors()
+  if #monitors == 0 then
+    hl.notification.create({ text = "No monitors available for tablet mapping", timeout = 3000, icon = "error" })
+    return
+  end
+
+  local current = hl.get_config("input.tablet.output")
+  local current_idx = nil
+  for i, mon in ipairs(monitors) do
+    if mon.name == current then
+      current_idx = i
+      break
+    end
+  end
+
+  local next_idx
+  if current_idx ~= nil then
+    next_idx = (current_idx % #monitors) + 1
+  else
+    next_idx = 1
+  end
+
+  local next_mon = monitors[next_idx].name
+  hl.config({ input = { tablet = { output = next_mon } } })
+  hl.notification.create({ text = "Tablet mapped to " .. next_mon, timeout = 2000, icon = "info" })
+end
+
+hl.bind("CTRL + ALT + SHIFT + P", toggle_tablet_monitor)

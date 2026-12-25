@@ -44,19 +44,22 @@ in
         };
       };
 
-      impermanence.users.${user} = {
-        directories = [
-          ".local/share/keyrings"
-          ".local/share/pki"
-          ".pki"
-          ".config/dconf"
-          ".config/pulse"
-          ".local/state/wireplumber"
-        ];
-        symlinkFiles = [
-          ".local/share/user-places.xbel"
-          ".local/share/recently-used.xbel"
-        ];
+      impermanence = {
+        directories = [ "/var/lib/pentablet" ];
+        users.${user} = {
+          directories = [
+            ".local/share/keyrings"
+            ".local/share/pki"
+            ".pki"
+            ".config/dconf"
+            ".config/pulse"
+            ".local/state/wireplumber"
+          ];
+          symlinkFiles = [
+            ".local/share/user-places.xbel"
+            ".local/share/recently-used.xbel"
+          ];
+        };
       };
     };
 }
