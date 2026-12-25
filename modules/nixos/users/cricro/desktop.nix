@@ -33,6 +33,9 @@ in
       programs.seahorse.enable = true;
       programs.ssh.askPassword = lib.mkForce "${pkgs.seahorse}/libexec/seahorse/ssh-askpass";
 
+      hardware.opentabletdriver.enable = true;
+      programs.xppen.enable = true;
+
       hjem.users.${user} = {
         environment.sessionVariables = {
           NIXOS_OZONE_WL = "1";

@@ -1,6 +1,6 @@
 modelRoles:
   web: web/searxng
-  default: opencode-go/deepseek-v4.1-flash:max
+  default: opencode-go/muse-ember-1.1:max
 symbolPreset: nerd
 composer:
   shape: rule
