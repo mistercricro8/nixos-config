@@ -5,14 +5,20 @@
       user ? "cricro",
     }:
     { pkgs, ... }:
+    let
+      # https://github.com/NixOS/nixpkgs/pull/609708
+      pywalfoxNative = pkgs.pywalfox-native.overrideAttrs {
+        dontCheckPythonMetadata = true;
+      };
+    in
     {
       users.users.${user}.packages = inputs.self.lib.util.filterInvalidPackages pkgs (
         with pkgs;
         [
           firefox
           ungoogled-chromium
-          pywalfox-native
         ]
+        ++ [ pywalfoxNative ]
       );
 
       systemd.user.services.pywalfox-install = {
@@ -20,13 +26,14 @@
         wantedBy = [ "default.target" ];
         serviceConfig = {
           Type = "oneshot";
-          ExecStart = "${pkgs.pywalfox-native}/bin/pywalfox install";
+          ExecStart = "${pywalfoxNative}/bin/pywalfox install";
         };
       };
 
       impermanence.users.${user}.directories = [
         ".mozilla"
         ".config/mozilla"
+        ".config/pywalfox"
         ".config/chromium"
       ];
     };
